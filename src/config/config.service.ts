@@ -2,28 +2,23 @@ import { Injectable } from '@nestjs/common';
 import * as fs from 'fs';
 import { parse } from 'dotenv';
 import * as path from 'path';
+import { env } from 'process';
 
 @Injectable()
 export class ConfigService {
     private readonly envConfig: { [key: string]: string };
     constructor() {
-        const isDevelopmentEnv = process.env.NODE_ENV !== 'production';
-        
-        if (isDevelopmentEnv) {
-            const envFilePath = path.join(process.cwd(), '.env.development');
-            const existsPath = fs.existsSync(envFilePath);
-            if (!existsPath) {
-                console.log('.env.development no existe DEVELOPMENT');
+        const env= process.env.NODE_ENV || 'development'
+        const envFilePath= `${__dirname}/../../.env${env}`
+        const existsPath= fs.existsSync(envFilePath)
+            if(!existsPath){
+                console.log(`.env${process.env.NODE_ENV} no existe`)
+                process.exit(0)
             }
-            this.envConfig = parse(fs.readFileSync(envFilePath));
-        } else {
-            const envFilePath = path.join(process.cwd(), '.env.production');
-            const existsPath = fs.existsSync(envFilePath);
-            if (!existsPath) {
-                console.log('.env.production no existe PRODUCTION');
-            }
-            this.envConfig = parse(fs.readFileSync(envFilePath));
-        }
+            this.envConfig = parse(fs.readFileSync(envFilePath));     
+           
+            //console.log("**********",envFilePath)
+
     }
     get(key: string): string {
         return this.envConfig[key];
