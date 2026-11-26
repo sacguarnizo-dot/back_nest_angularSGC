@@ -1,5 +1,5 @@
-import { User } from '../../../users/entities/user.entity.js';
-import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { User } from '../../../modules/users/entities/user.entity';
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
 export class Persona {
@@ -13,5 +13,6 @@ export class Persona {
     apellidos: string;
 
     @OneToOne(() => User)
+    @JoinColumn()
     user: User;
 }

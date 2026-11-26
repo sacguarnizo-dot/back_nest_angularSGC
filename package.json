@@ -21,7 +21,8 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "typeorm": "cross-env TS_NODE_TRANSPILE_ONLY=true TS_NODE_COMPILER_OPTIONS=\"{\\\"module\\\":\\\"NodeNext\\\",\\\"moduleResolution\\\":\\\"NodeNext\\\"}\" ts-node ./node_modules/typeorm/cli.js",
   "migration:generate": "npm run typeorm -- migration:generate ./src/database/migrations/%npm_config_name% -d ./typeorm.config.ts",
-  "migration:run": "npm run typeorm -- migration:run -d ./typeorm.config.ts"
+  "migration:run": "npm run typeorm -- migration:run -d ./typeorm.config.ts",
+  "migration:revert": "npm run typeorm -- migration:revert -d ./typeorm.config.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

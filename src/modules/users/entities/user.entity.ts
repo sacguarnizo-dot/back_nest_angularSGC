@@ -1,4 +1,5 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, Entity, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
+import { Persona } from '../../../module/persona/entities/persona.entity';
 
 @Entity('users')
 export class User {
@@ -13,5 +14,8 @@ export class User {
 
     @Column()
     password: string;
+
+    @OneToOne(() => Persona, persona => persona.user, { cascade: true })
+    persona: Persona;
 
 }
