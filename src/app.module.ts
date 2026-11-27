@@ -8,6 +8,7 @@ import { DatabaseModule } from './database/database.module.js';
 import { ConfigModule } from './config/config.module.js';
 import { CategoriaModule } from './modules/categoria/categoria.module';
 import { PersonaModule } from './module/persona/persona.module';
+import { ProductoModule } from './modules/producto/producto.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -27,6 +28,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     ConfigModule,
     CategoriaModule,
     PersonaModule,
+    ProductoModule,
   ],
   controllers: [AppController],
   providers: [AppService],
